@@ -32,7 +32,7 @@ func TestMarshalObject_UserWithPwd(t *testing.T) {
 	bytes, err := marshalObject(user)
 
 	if err != nil {
-		t.Fatal(fmt.Errorf("function returns error: " + err.Error()))
+		t.Fatalf("function returns error: %v", err)
 	}
 
 	str := string(bytes)
@@ -56,7 +56,7 @@ func TestMarshalObject(t *testing.T) {
 	bytes, err := marshalObject(test1)
 
 	if err != nil {
-		t.Fatal(fmt.Errorf("function returns error: " + err.Error()))
+		t.Fatalf("function returns error: %v", err)
 	}
 
 	str := string(bytes)
@@ -76,7 +76,7 @@ func TestUnmarshalObject(t *testing.T) {
 }`
 	err := unmarshalObject([]byte(data), &test1)
 	if err != nil {
-		t.Fatal(fmt.Errorf("function returns error: " + err.Error()))
+		t.Fatalf("function returns error: %v", err)
 	}
 	if test1.FirstName != "Denis" ||
 		test1.LastName != "Gukov" ||

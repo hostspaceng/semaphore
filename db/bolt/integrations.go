@@ -299,7 +299,7 @@ func (d *BoltDb) GetAllSearchableIntegrations() (integrations []db.Integration, 
 			return
 		}
 
-		integrations = append(projectIntegrations)
+		integrations = projectIntegrations
 	}
 
 	return
